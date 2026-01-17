@@ -19,7 +19,7 @@ app = Flask(__name__)
 
 # --- 1. THE SEARCH AGENT (High Depth) ---
 def search_web_for_company(company_name):
-    print(f"🔍 Searching web for: {company_name}...")
+    print(f"Searching web for: {company_name}...")
     queries = [
         f"{company_name} company official founders and CEO history",
         f"{company_name} startup latest funding round valuation and revenue",
@@ -117,10 +117,10 @@ Search Web Data for these roles WITH contact information (email OR phone):
 7. **Managing Director** - If no CEO title exists
 
 **WHO TO EXCLUDE:**
-- ❌ Chairman, Chairperson, Chair, Board Member (unless they're ALSO CEO)
-- ❌ Former executives (anyone who "stepped down", "retired", "left in 20XX")
-- ❌ Advisors, Board Directors, Non-executive roles
-- ❌ Anyone without email OR phone in Web Data
+- Chairman, Chairperson, Chair, Board Member (unless they're ALSO CEO)
+- Former executives (anyone who "stepped down", "retired", "left in 20XX")
+- Advisors, Board Directors, Non-executive roles
+- Anyone without email OR phone in Web Data
 
 **EXTRACTION PROCESS:**
 1. Find the person's FULL TITLE from Web Data
@@ -129,11 +129,11 @@ Search Web Data for these roles WITH contact information (email OR phone):
 4. Format as "Full Name (Exact Title from Web Data)"
 
 **EXAMPLES:**
-✅ CORRECT: "Elon Musk (CEO)" - if Web Data says "Elon Musk is the CEO of Tesla"
-✅ CORRECT: "Sarah Chen (Founder & CEO)" - if both titles mentioned
-✅ CORRECT: "Not Disclosed" - if only Chairman info found but no CEO contact
-❌ WRONG: "Robyn Denholm (CEO)" - if Web Data says she's Chairman
-❌ WRONG: "Bill Gates (CEO)" - if he stepped down years ago
+CORRECT: "Elon Musk (CEO)" - if Web Data says "Elon Musk is the CEO of Tesla"
+CORRECT: "Sarah Chen (Founder & CEO)" - if both titles mentioned
+CORRECT: "Not Disclosed" - if only Chairman info found but no CEO contact
+WRONG: "Robyn Denholm (CEO)" - if Web Data says she's Chairman
+WRONG: "Bill Gates (CEO)" - if he stepped down years ago
 
 REQUIRED JSON STRUCTURE:
 {
